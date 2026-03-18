@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasky — Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Fraunces (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ============================
+       HEADER
+  ============================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="logo">tasky<span class="logo-dot">.</span></h1>
+      <!-- Dark mode toggle button -->
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="toggle-icon" id="toggleIcon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================
+       MAIN CONTENT
+  ============================= -->
+  <main class="main">
+    <div class="card">
+
+      <!-- Greeting & stats -->
+      <div class="card-top">
+        <p class="greeting">What needs doing?</p>
+        <span class="task-count" id="taskCount">0 tasks</span>
+      </div>
+
+      <!-- Task input form -->
+      <div class="input-row">
+        <input
+          type="text"
+          id="taskInput"
+          class="task-input"
+          placeholder="Add a new task…"
+          maxlength="120"
+          autocomplete="off"
+        />
+        <button class="add-btn" id="addBtn" aria-label="Add task">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Filter tabs -->
+      <div class="filter-tabs" role="tablist" aria-label="Filter tasks">
+        <button class="tab active" data-filter="all"    role="tab" aria-selected="true">All</button>
+        <button class="tab"        data-filter="pending" role="tab" aria-selected="false">Pending</button>
+        <button class="tab"        data-filter="done"    role="tab" aria-selected="false">Completed</button>
+      </div>
+
+      <!-- Task list -->
+      <ul class="task-list" id="taskList" aria-live="polite" aria-label="Task list">
+        <!-- Tasks are injected here by JS -->
+      </ul>
+
+      <!-- Empty state (shown when no tasks match the filter) -->
+      <div class="empty-state" id="emptyState" hidden>
+        <span class="empty-icon">✦</span>
+        <p id="emptyText">No tasks yet. Add one above!</p>
+      </div>
+
+      <!-- Footer actions -->
+      <div class="card-footer" id="cardFooter" hidden>
+        <span class="done-count" id="doneCount"></span>
+        <button class="clear-btn" id="clearDoneBtn">Clear completed</button>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
